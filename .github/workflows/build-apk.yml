@@ -17,10 +17,19 @@ jobs:
           mkdir -p src
           unzip -o obsidian-vault-v2.0.0.zip -d src
 
-      - name: Fetch native C libsmb2 source
+      - name: Fetch native C libsmb2 & apply ARM64 AES fix
         run: |
           rm -rf src/app/src/main/cpp/libsmb2
           git clone --depth 1 https://github.com/sahlberg/libsmb2.git src/app/src/main/cpp/libsmb2
+          printf '\nif(ANDROID_ABI STREQUAL "arm64-v8a")\n  set_source_files_properties(aes-armv8.c PROPERTIES COMPILE_OPTIONS "-march=armv8-a+crypto")\nendif()\n' >> src/app/src/main/cpp/libsmb2/lib/CMakeLists.txt
+          python3 -c '
+          p = "src/app/build.gradle.kts"
+          s = open(p).read().replace(
+              "\"-DBUILD_SHARED_LIBS=OFF\"\n                )",
+              "\"-DBUILD_SHARED_LIBS=OFF\",\n                    \"-DENABLE_UTILS=OFF\"\n                )\n                targets += \"obsidian_smb2\""
+          )
+          open(p, "w").write(s)
+          '
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
