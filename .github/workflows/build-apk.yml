@@ -12,10 +12,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract project zip
+      - name: Extract project zip & apply visibility fix
         run: |
           mkdir -p src
           unzip -o obsidian-vault-v1.0.0-phase1.zip -d src
+          sed -i 's/private data class ShareHandle(/data class ShareHandle(/' src/app/src/main/java/com/obsidian/vault/SmbEngine.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
