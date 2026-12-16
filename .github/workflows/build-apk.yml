@@ -1,4 +1,4 @@
-name: Build Obsidian Vault APK
+name: Build Obsidian Vault v2.0 (Native libsmb2)
 
 on:
   push:
@@ -12,10 +12,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Turbo v1.1.0 zip
+      - name: Extract Obsidian Vault v2.0 zip
         run: |
           mkdir -p src
-          unzip -o obsidian-vault-v1.1.0-turbo.zip -d src
+          unzip -o obsidian-vault-v2.0.0.zip -d src
+
+      - name: Fetch native C libsmb2 source
+        run: |
+          rm -rf src/app/src/main/cpp/libsmb2
+          git clone --depth 1 https://github.com/sahlberg/libsmb2.git src/app/src/main/cpp/libsmb2
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -28,15 +33,16 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
+      - name: Build Signed Release APK (Fixed Keystore + Native libsmb2)
         working-directory: src
         run: |
-          gradle assembleDebug --stacktrace --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../Obsidian-Vault-v1.1.0-Turbo.apk
+          gradle assembleRelease --stacktrace --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v2.0.0-NativeSMB2.apk
+          ls -lh ../Obsidian-Vault-v2.0.0-NativeSMB2.apk
 
-      - name: Upload Obsidian Vault APK
+      - name: Upload Obsidian Vault v2.0 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Obsidian-Vault-v1.1.0-Turbo
-          path: Obsidian-Vault-v1.1.0-Turbo.apk
+          name: Obsidian-Vault-v2.0.0-NativeSMB2
+          path: Obsidian-Vault-v2.0.0-NativeSMB2.apk
           retention-days: 30
