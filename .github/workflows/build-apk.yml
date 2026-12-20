@@ -1,4 +1,4 @@
-name: Build Obsidian Vault v3.0.0 Flagship
+name: Build Obsidian Vault v3.1.0 Native
 
 on:
   push:
@@ -12,10 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Obsidian Vault v3.0.0 zip
+      - name: Extract Obsidian Vault v3.1.0 zip
         run: |
           mkdir -p src
-          unzip -o obsidian-vault-v3.0.0.zip -d src
+          unzip -o obsidian-vault-v3.1.0.zip -d src
 
       - name: Fetch native C libsmb2 source
         run: |
@@ -33,16 +33,16 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Signed Release APK (v3.0.0 Flagship)
+      - name: Build Signed Release APK (v3.1.0 Native)
         working-directory: src
         run: |
           gradle assembleRelease --stacktrace --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v3.0.0-Flagship.apk
-          ls -lh ../Obsidian-Vault-v3.0.0-Flagship.apk
+          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v3.1.0-Native.apk
+          ls -lh ../Obsidian-Vault-v3.1.0-Native.apk
 
-      - name: Upload Obsidian Vault v3.0.0 APK
+      - name: Upload Obsidian Vault v3.1.0 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Obsidian-Vault-v3.0.0-Flagship
-          path: Obsidian-Vault-v3.0.0-Flagship.apk
+          name: Obsidian-Vault-v3.1.0-Native
+          path: Obsidian-Vault-v3.1.0-Native.apk
           retention-days: 30
