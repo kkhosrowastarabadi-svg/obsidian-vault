@@ -1,4 +1,4 @@
-name: Build Obsidian Vault v2.1 Commercial
+name: Build Obsidian Vault v2.1.1 Commercial
 
 on:
   push:
@@ -12,10 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Obsidian Vault v2.1.0 zip
+      - name: Extract Obsidian Vault v2.1.1 zip
         run: |
           mkdir -p src
-          unzip -o obsidian-vault-v2.1.0.zip -d src
+          unzip -o obsidian-vault-v2.1.1.zip -d src
 
       - name: Fetch native C libsmb2 source
         run: |
@@ -33,16 +33,16 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Signed Release APK (v2.1.0 Commercial)
+      - name: Build Signed Release APK (v2.1.1 Commercial)
         working-directory: src
         run: |
           gradle assembleRelease --stacktrace --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v2.1.0-Commercial.apk
-          ls -lh ../Obsidian-Vault-v2.1.0-Commercial.apk
+          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v2.1.1-Commercial.apk
+          ls -lh ../Obsidian-Vault-v2.1.1-Commercial.apk
 
-      - name: Upload Obsidian Vault v2.1.0 APK
+      - name: Upload Obsidian Vault v2.1.1 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Obsidian-Vault-v2.1.0-Commercial
-          path: Obsidian-Vault-v2.1.0-Commercial.apk
+          name: Obsidian-Vault-v2.1.1-Commercial
+          path: Obsidian-Vault-v2.1.1-Commercial.apk
           retention-days: 30
