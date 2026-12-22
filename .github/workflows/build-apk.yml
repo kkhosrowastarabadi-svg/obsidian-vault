@@ -1,4 +1,4 @@
-name: Build Obsidian Vault v3.4.2 Final Polish
+name: Build Obsidian Vault v3.5.0 Pro
 
 on:
   push:
@@ -12,10 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Obsidian Vault v3.4.2 zip
+      - name: Extract Obsidian Vault v3.5.0 zip
         run: |
           mkdir -p src
-          unzip -o obsidian-vault-v3.4.2.zip -d src
+          unzip -o obsidian-vault-v3.5.0.zip -d src
 
       - name: Fetch native C libsmb2 source
         run: |
@@ -41,16 +41,16 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Signed Release APK (v3.4.2 Final Polish)
+      - name: Build Signed Release APK (v3.5.0 Pro)
         working-directory: src
         run: |
           gradle assembleRelease --stacktrace --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v3.4.2-Polish.apk
-          ls -lh ../Obsidian-Vault-v3.4.2-Polish.apk
+          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v3.5.0-Pro.apk
+          ls -lh ../Obsidian-Vault-v3.5.0-Pro.apk
 
-      - name: Upload Obsidian Vault v3.4.2 APK
+      - name: Upload Obsidian Vault v3.5.0 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Obsidian-Vault-v3.4.2-Polish
-          path: Obsidian-Vault-v3.4.2-Polish.apk
+          name: Obsidian-Vault-v3.5.0-Pro
+          path: Obsidian-Vault-v3.5.0-Pro.apk
           retention-days: 30
