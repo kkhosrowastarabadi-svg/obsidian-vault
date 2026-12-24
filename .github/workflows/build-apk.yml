@@ -1,4 +1,4 @@
-name: Build Obsidian Vault v3.8.1 Flagship
+name: Build Obsidian Vault v3.8.2 Flagship
 
 on:
   push:
@@ -12,10 +12,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Obsidian Vault v3.8.1 zip
+      - name: Extract Obsidian Vault v3.8.2 zip
         run: |
           mkdir -p src
-          unzip -o obsidian-vault-v3.8.1.zip -d src
+          unzip -o obsidian-vault-v3.8.2.zip -d src
+
+      - name: Verify JavaScript syntax of all UI modules
+        run: |
+          for f in src/app/src/main/assets/ui/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
 
       - name: Fetch native C libsmb2 source
         run: |
@@ -41,16 +48,16 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Signed Release APK (v3.8.1 Flagship)
+      - name: Build Signed Release APK (v3.8.2 Flagship)
         working-directory: src
         run: |
           gradle assembleRelease --stacktrace --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v3.8.1-Flagship.apk
-          ls -lh ../Obsidian-Vault-v3.8.1-Flagship.apk
+          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v3.8.2-Flagship.apk
+          ls -lh ../Obsidian-Vault-v3.8.2-Flagship.apk
 
-      - name: Upload Obsidian Vault v3.8.1 APK
+      - name: Upload Obsidian Vault v3.8.2 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Obsidian-Vault-v3.8.1-Flagship
-          path: Obsidian-Vault-v3.8.1-Flagship.apk
+          name: Obsidian-Vault-v3.8.2-Flagship
+          path: Obsidian-Vault-v3.8.2-Flagship.apk
           retention-days: 30
