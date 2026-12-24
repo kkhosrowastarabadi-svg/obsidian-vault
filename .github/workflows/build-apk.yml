@@ -1,4 +1,4 @@
-name: Build Obsidian Vault v3.9.1 Studio
+name: Build Obsidian Vault v3.9.2 Studio
 
 on:
   push:
@@ -12,10 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Obsidian Vault v3.9.1 zip
+      - name: Extract Obsidian Vault v3.9.2 zip
         run: |
           mkdir -p src
-          unzip -o obsidian-vault-v3.9.1.zip -d src
+          unzip -o obsidian-vault-v3.9.2.zip -d src
 
       - name: Verify JavaScript syntax of all UI modules
         run: |
@@ -48,16 +48,16 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Signed Release APK (v3.9.1 Studio)
+      - name: Build Signed Release APK (v3.9.2 Studio)
         working-directory: src
         run: |
           gradle assembleRelease --stacktrace --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v3.9.1-Studio.apk
-          ls -lh ../Obsidian-Vault-v3.9.1-Studio.apk
+          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v3.9.2-Studio.apk
+          ls -lh ../Obsidian-Vault-v3.9.2-Studio.apk
 
-      - name: Upload Obsidian Vault v3.9.1 APK
+      - name: Upload Obsidian Vault v3.9.2 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Obsidian-Vault-v3.9.1-Studio
-          path: Obsidian-Vault-v3.9.1-Studio.apk
+          name: Obsidian-Vault-v3.9.2-Studio
+          path: Obsidian-Vault-v3.9.2-Studio.apk
           retention-days: 30
