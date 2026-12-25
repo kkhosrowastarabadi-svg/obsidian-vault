@@ -1,4 +1,4 @@
-name: Build Obsidian Vault v4.0.0 Studio Pro
+name: Build Obsidian Vault v4.0.1 Studio Pro
 
 on:
   push:
@@ -12,10 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Obsidian Vault v4.0.0 zip
+      - name: Extract Obsidian Vault v4.0.1 zip
         run: |
           mkdir -p src
-          unzip -o obsidian-vault-v4.0.0.zip -d src
+          unzip -o obsidian-vault-v4.0.1.zip -d src
 
       - name: Verify JavaScript syntax of all UI modules
         run: |
@@ -48,16 +48,16 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Signed Release APK (v4.0.0 Studio Pro)
+      - name: Build Signed Release APK (v4.0.1 Studio Pro)
         working-directory: src
         run: |
           gradle assembleRelease --stacktrace --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v4.0.0-Studio-Pro.apk
-          ls -lh ../Obsidian-Vault-v4.0.0-Studio-Pro.apk
+          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v4.0.1-Studio-Pro.apk
+          ls -lh ../Obsidian-Vault-v4.0.1-Studio-Pro.apk
 
-      - name: Upload Obsidian Vault v4.0.0 APK
+      - name: Upload Obsidian Vault v4.0.1 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Obsidian-Vault-v4.0.0-Studio-Pro
-          path: Obsidian-Vault-v4.0.0-Studio-Pro.apk
+          name: Obsidian-Vault-v4.0.1-Studio-Pro
+          path: Obsidian-Vault-v4.0.1-Studio-Pro.apk
           retention-days: 30
