@@ -1,4 +1,4 @@
-name: Build Obsidian Vault v4.1.0 Liquid Pastel
+name: Build Obsidian Vault v4.1.1 Liquid Pastel
 
 on:
   push:
@@ -12,10 +12,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Obsidian Vault v4.1.0 zip
+      - name: Extract Obsidian Vault v4.1.1 zip
         run: |
           mkdir -p src
-          unzip -o obsidian-vault-v4.1.0.zip -d src
+          unzip -o obsidian-vault-v4.1.1.zip -d src
 
       - name: Verify JavaScript syntax of all UI modules
         run: |
@@ -48,16 +48,16 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Signed Release APK (v4.1.0 Liquid Pastel)
+      - name: Build Signed Release APK (v4.1.1 Liquid Pastel)
         working-directory: src
         run: |
           gradle assembleRelease --stacktrace --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v4.1.0-Liquid-Pastel.apk
-          ls -lh ../Obsidian-Vault-v4.1.0-Liquid-Pastel.apk
+          cp app/build/outputs/apk/release/app-release.apk ../Obsidian-Vault-v4.1.1-Liquid-Pastel.apk
+          ls -lh ../Obsidian-Vault-v4.1.1-Liquid-Pastel.apk
 
-      - name: Upload Obsidian Vault v4.1.0 APK
+      - name: Upload Obsidian Vault v4.1.1 APK
         uses: actions/upload-artifact@v4
         with:
-          name: Obsidian-Vault-v4.1.0-Liquid-Pastel
-          path: Obsidian-Vault-v4.1.0-Liquid-Pastel.apk
+          name: Obsidian-Vault-v4.1.1-Liquid-Pastel
+          path: Obsidian-Vault-v4.1.1-Liquid-Pastel.apk
           retention-days: 30
